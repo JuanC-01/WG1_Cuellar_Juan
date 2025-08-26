@@ -6,7 +6,7 @@
 
 body {
     position: relative;
-    background-image: url('../img/iamge2.jpg');
+    background-image: url('../img/f1.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -36,7 +36,7 @@ body::before {
     border: none;
     font-size: 24px;
     cursor: pointer;
-    color: #333;
+     background-color: rgba(39, 142, 160, 0.514);
     z-index: 1100;
 }
 
@@ -56,7 +56,7 @@ body::before {
     left: -250px;
     width: 250px;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.781);
+    background-color: rgba(39, 142, 160, 0.514);
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
@@ -94,38 +94,112 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 10px 10px;
-    background-color: #4e4853bd;
+     background-color: rgba(39, 142, 160, 0.411);
     height: 10vh;
 }
 
 #sobremi {
-    height: 82vh;
-    /*background-color: #9fb7da42;*/
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background-color: transparent;
+    color: #f0f0f0;
+}
+
+.sobremi-imagen {
+    flex: 1 1 auto;
+    width: 90%;
+    height: 25%;
+    overflow: hidden;
+    position: relative;
+}
+
+
+.sobremi-imagen img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    border-radius: 5%;
+    border: 5% solid transparent;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.879), 0 6px 6px rgba(0, 0, 0, 0.938);
+}
+
+
+.sobremi-imagen img.active {
+    opacity: 1;
+}
+
+.sobremi-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    /* Invisibles por defecto */
+    transition: opacity 0.3s, background-color 0.3s;
+    z-index: 10;
+}
+
+.sobremi-imagen:hover .sobremi-arrow {
+    opacity: 1;
+}
+
+.sobremi-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.sobremi-arrow.left {
+    left: 15px;
+}
+
+.sobremi-arrow.right {
+    right: 15px;
+}
+
+.sobremi-texto {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 50%;
+    display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    padding: 20px 5%;
+    text-align: left;
+    background-color: rgba(0, 0, 0, 0.247);
 }
 
-#sobremi h1 {
-    align-items: center;
-    padding-top: 5vh;
-    padding: 5px 5px;
+.sobremi-texto h1 {
+    font-size: 2.8em;
     color: #f0f0f0;
-    text-align: center;
-    font-size: 50px;
-    text-shadow: 1px 1px 3px rgb(0, 0, 0);
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-#sobremi p {
-    align-items: center;
-    padding-top: 5vh;
-    padding: 5px 5px;
-    color: #f0f0f0d8;
-    text-align: justify;
-    font-size: 24px;
-    text-shadow: 1px 1px 3px rgb(0, 0, 0);
-
+.sobremi-texto p {
+    font-size: 1.1em;
+    color: #e0e0e0;
+    line-height: 1.6;
+    text-align: left;
+    max-width: 600px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
 }
 
 
@@ -149,8 +223,8 @@ header {
 #interesesper .box-news {
     display: none;
     width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.781);
+    height: 70%;
+    background-color: rgba(0, 0, 0, 0.247);
     border: 1px thin rgba(65, 63, 63, 0.227);
     margin: 5px;
     border-radius: 15px;
@@ -161,6 +235,14 @@ header {
 
 #interesesper .box-news.active {
     display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+        "title"
+        "description"
+        "image";
+    align-items: center;
+    justify-items: center;
 }
 
 
@@ -212,10 +294,9 @@ header {
 .description {
     grid-area: description;
     padding: 5px 5px;
-    background: rgba(28, 21, 21, 0.4);
     color: #f0f0f0;
     text-align: center;
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 600;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
     border-bottom-left-radius: 5%;
@@ -224,7 +305,8 @@ header {
 
 .imageb {
     grid-area: image;
-    background-size: cover;
+    background-size: contain;
+    background-repeat: no-repeat;
     background-position: center;
     width: 100%;
     height: 100%;
@@ -234,11 +316,11 @@ header {
 }
 
 #imgB1 {
-    background-image: url('../img/c1.jpg');
+    background-image: url('../img/i1.png');
 }
 
 #imgB2 {
-    background-image: url('../img/image8.jpg');
+    background-image: url('../img/i2.png');
 }
 
 #imgB3 {
@@ -247,15 +329,13 @@ header {
 
 
 footer {
-    height: 70vh;
+    height: 30vh;
 }
 
 #contact {
     display: grid;
     height: 90%;
     background-color: rgba(119, 136, 153, 0.339);
-    margin: 5px;
-    border: 1px solid rgba(0, 0, 0, 0.108);
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 2.5fr 2fr 0.5fr;
     grid-template-areas:
@@ -283,6 +363,26 @@ footer {
     background-image: url('../img/logocontact.jpg');
 }
 
+
+.imageredes {
+
+    width: 50px;
+    height: 50px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5), 0 6px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+
+.redescontainer a {
+    text-decoration: none;
+}
+
+#imageredesinst {
+    background-image: url('../img/instagram.png');
+}
 
 .info {
     grid-area: info;
@@ -350,7 +450,7 @@ h1 {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 60px 40px;
     padding: 50px 20px;
-    background-color: rgba(0, 0, 0, 0.781);
+    background-color: rgba(0, 0, 0, 0.247);
     border-radius: 15px;
     margin: 20px 0;
 }
@@ -447,8 +547,16 @@ h1 {
         height: 80vh;
     }
 
-    .box-news {
+    .sobremi-imagen {
+        width: 90%;
+        height: 70%;
+
+    }
+
+
+    #interesesper .box-news.active {
         display: grid;
+        height: 50vh;
         grid-template-columns: 3fr 2fr;
         grid-template-rows: 2fr 2fr;
         grid-template-areas:
@@ -458,6 +566,12 @@ h1 {
         align-items: center;
         justify-items: center;
     }
+
+    .imageb {
+        width: 100%;
+        height: 70%;
+    }
+
 
     #contact {
         grid-template-columns: 1fr;
@@ -474,7 +588,7 @@ h1 {
 
 
     footer {
-        height: 50vh;
+        height: 20vh;
     }
 }
 
@@ -493,7 +607,6 @@ h1 {
         color: #f0f0f0;
         text-shadow: 1px 1px 3px rgb(0, 0, 0);
         overflow: hidden;
-        /* ocultar lo que salga fuera del div */
         position: relative;
     }
 
@@ -543,11 +656,27 @@ h1 {
 
 
     #sobremi {
+        flex-direction: row;
+        padding: 0;
         height: 80vh;
     }
 
-    .box-news {
-        height: 50vh;
+    .sobremi-imagen {
+        width: 50%;
+        height: 100%;
+        flex: none;
+    }
+
+    .sobremi-texto {
+        width: 50%;
+        height: 100%;
+        flex: none;
+        background-color: rgba(0, 0, 0, 0.247);
+    }
+
+
+    #interesesper .box-news.active {
+        height: 60vh;
         margin: 10px;
         grid-template-columns: 3fr 1fr 2fr;
         grid-template-rows: auto 1fr 0.2fr;
@@ -559,14 +688,19 @@ h1 {
         justify-items: center;
     }
 
+    .imageb {
+        width: 100%;
+        height: 70%;
+    }
+
     #contact {
-        height: 50vh;
-        grid-template-columns: 2fr 2fr 2fr 2fr;
-        grid-template-rows: 1fr 1fr 1fr;
+        height: 20vh;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
         grid-template-areas:
-            " titulocontact titulocontact"
-            "imagecontact  info"
-            "imagecontact info";
+            " titulocontact "
+            " info"
+            "imagecontact ";
 
     }
 
@@ -575,7 +709,7 @@ h1 {
     }
 
     footer {
-        height: 50vh;
+        height: 10vh;
     }
 
     nav {
